@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhanush N | Interactive Resume & Bio-Data</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#475569',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                        accent: '#06b6d4'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                        'width-grow': 'widthGrow 1.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        widthGrow: {
+                            '0%': { width: '0%' },
+                            '100%': { width: 'var(--target-width)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* Hide sections by default, show active */
+        .page-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Glassmorphism card effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: white; color: black; }
+            nav, .no-print { display: none !important; }
+            .page-section { display: block !important; opacity: 1 !important; margin-bottom: 2rem; page-break-inside: avoid; }
+            .container { max-width: 100% !important; margin: 0; padding: 0; }
+            a { text-decoration: none; color: black; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg transform hover:rotate-12 transition-transform">DN</div>
+                        <span class="font-bold text-xl tracking-tight text-slate-900 hidden sm:block">Dhanush N</span>
+                    </div>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="switchTab('home')" class="nav-link text-slate-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                    </button>
+                    <button onclick="switchTab('resume')" class="nav-link text-slate-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                        Resume
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                    </button>
+                    <button onclick="switchTab('biodata')" class="nav-link text-slate-600 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors relative group">
+                        Bio-Data
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                    </button>
+                    <button onclick="switchTab('contact')" class="nav-link bg-primary text-white hover:bg-blue-700 px-4 py-2 rounded-full text-sm font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Contact Me
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-slate-600 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="switchTab('home')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Home</button>
+                <button onclick="switchTab('resume')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Resume</button>
+                <button onclick="switchTab('biodata')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-primary">Bio-Data</button>
+                <button onclick="switchTab('contact')" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-primary font-bold">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto px-4 py-8 sm:px-6 lg:px-8 max-w-6xl">
+
+        <!-- HOME SECTION (Centered Text, No Image) -->
+        <section id="home" class="page-section active">
+            <div class="min-h-[80vh] flex flex-col justify-center items-center text-center">
+                <div class="space-y-6 animate-slide-up max-w-4xl mx-auto">
+                    <div class="inline-block px-4 py-2 bg-blue-100 text-primary rounded-full font-semibold text-sm tracking-wide uppercase">
+                         Full Stack Web Developer
+                    </div>
+                    <h1 class="text-5xl sm:text-7xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Hello, I'm <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent typing-effect">Dhanush N</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+                        I craft high-performance digital experiences with cleaner code and modern architecture. Specializing in React, Node.js, and Cloud Solutions.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4 justify-center">
+                        <button onclick="switchTab('resume')" class="px-8 py-3 bg-primary text-white rounded-lg font-semibold shadow-lg shadow-blue-500/30 hover:bg-blue-700 hover:shadow-blue-500/50 transition-all transform hover:-translate-y-1">
+                            View Resume
+                        </button>
+                        <button onclick="switchTab('biodata')" class="px-8 py-3 bg-white text-slate-700 border border-slate-300 rounded-lg font-semibold hover:bg-slate-50 hover:border-slate-400 transition-all">
+                            Check Bio-Data
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-6 pt-8 text-slate-400 justify-center">
+                        <a href="#" class="hover:text-primary transition-colors text-2xl"><i class="fab fa-github"></i></a>
+                        <a href="#" class="hover:text-primary transition-colors text-2xl"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-primary transition-colors text-2xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-primary transition-colors text-2xl"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME SECTION -->
+        <section id="resume" class="page-section">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900">Professional Resume</h2>
+                    <p class="text-slate-500 mt-2">My educational qualification and professional journey</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Left Column: Skills & Contact Info Summary -->
+                    <div class="lg:col-span-1 space-y-8">
+                        <div class="glass-card p-6 rounded-xl animate-slide-up" style="animation-delay: 0.1s;">
+                            <h3 class="font-bold text-xl mb-4 flex items-center gap-2"><i class="fas fa-code text-primary"></i> Technical Skills</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-medium">JavaScript/ES6+</span><span class="text-sm text-slate-500">95%</span></div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-primary h-2.5 rounded-full animate-width-grow" style="--target-width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-medium">React & Next.js</span><span class="text-sm text-slate-500">90%</span></div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-primary h-2.5 rounded-full animate-width-grow" style="--target-width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-medium">Node.js / Express</span><span class="text-sm text-slate-500">85%</span></div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-primary h-2.5 rounded-full animate-width-grow" style="--target-width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-medium">Python / Django</span><span class="text-sm text-slate-500">75%</span></div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-accent h-2.5 rounded-full animate-width-grow" style="--target-width: 75%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1"><span class="text-sm font-medium">SQL & MongoDB</span><span class="text-sm text-slate-500">80%</span></div>
+                                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                                        <div class="bg-secondary h-2.5 rounded-full animate-width-grow" style="--target-width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-xl animate-slide-up" style="animation-delay: 0.2s;">
+                            <h3 class="font-bold text-xl mb-4 flex items-center gap-2"><i class="fas fa-language text-primary"></i> Languages</h3>
+                            <ul class="space-y-2 text-slate-700">
+                                <li class="flex justify-between"><span>English</span> <span class="text-sm bg-green-100 text-green-700 px-2 py-0.5 rounded">Fluent</span></li>
+                                <li class="flex justify-between"><span>Telugu</span> <span class="text-sm bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Native</span></li>
+                                <li class="flex justify-between"><span>Kannada</span> <span class="text-sm bg-orange-100 text-orange-700 px-2 py-0.5 rounded">Fluent</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Experience & Education -->
+                    <div class="lg:col-span-2 space-y-8">
+                        
+                        <!-- Experience -->
+                        <div class="glass-card p-8 rounded-xl animate-slide-up" style="animation-delay: 0.3s;">
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-3 text-slate-800 border-b pb-4">
+                                <span class="bg-blue-100 p-2 rounded-lg text-primary"><i class="fas fa-briefcase"></i></span> 
+                                Work Experience
+                            </h3>
+                            
+                            <div class="relative border-l-2 border-slate-200 ml-3 space-y-10 pl-8 pb-4">
+                                <!-- Item 1 -->
+                                <div class="relative">
+                                    <span class="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-white bg-primary ring-2 ring-blue-100"></span>
+                                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                                        <h4 class="text-lg font-bold text-slate-900"> Full Stack Web Developer</h4>
+                                        <span class="text-sm font-semibold text-primary bg-blue-50 px-3 py-1 rounded-full">2021 - Present</span>
+                                    </div>
+                                    <p class="text-slate-600 font-medium mb-2">TechFlow Solutions Inc. | San Francisco, CA</p>
+                                    <p class="text-slate-500 text-sm leading-relaxed">
+                                        Led a team of 6 developers in re-architecting the core product using Next.js and Microservices. Improved page load speed by 40% and reduced server costs by 25%. Implemented CI/CD pipelines using GitHub Actions.
+                                    </p>
+                                </div>
+
+                                <!-- Item 2 -->
+                                <div class="relative">
+                                    <span class="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-white bg-slate-400 ring-2 ring-slate-100"></span>
+                                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                                        <h4 class="text-lg font-bold text-slate-900">Web Developer</h4>
+                                        <span class="text-sm font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">2018 - 2021</span>
+                                    </div>
+                                    <p class="text-slate-600 font-medium mb-2">Creative Minds Agency | Austin, TX</p>
+                                    <p class="text-slate-500 text-sm leading-relaxed">
+                                        Developed responsive websites for 30+ clients ranging from e-commerce to non-profits. Mastered WordPress custom theme development and integrated complex Stripe payment flows.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education -->
+                        <div class="glass-card p-8 rounded-xl animate-slide-up" style="animation-delay: 0.4s;">
+                            <h3 class="text-2xl font-bold mb-6 flex items-center gap-3 text-slate-800 border-b pb-4">
+                                <span class="bg-emerald-100 p-2 rounded-lg text-emerald-600"><i class="fas fa-graduation-cap"></i></span> 
+                                Education
+                            </h3>
+                            
+                            <div class="grid gap-6">
+                                <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 hover:shadow-md transition-shadow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-bold text-slate-900">B.E. in Computer Science</h4>
+                                            <p class="text-slate-600">Sir.MVIT</p>
+                                        </div>
+                                        <span class="text-sm font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">2023 - 2027</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 mt-2">Specialization in Computer Science.</p>
+                                </div>
+
+                                <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 hover:shadow-md transition-shadow">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-bold text-slate-900">puc</h4>
+                                            <p class="text-slate-600">Bapu College</p>
+                                        </div>
+                                        <span class="text-sm font-bold text-slate-500 bg-slate-200 px-2 py-1 rounded">2021 - 2023</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 mt-2">Graduated Summa Cum Laude with a GPA of 9.1</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIO-DATA SECTION -->
+        <section id="biodata" class="page-section">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-900">Personal Bio-Data</h2>
+                    <p class="text-slate-500 mt-2">Detailed personal information and background</p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden animate-slide-up">
+                    <div class="bg-primary px-8 py-6 text-white flex justify-between items-center">
+                        <h3 class="text-2xl font-semibold">Dhanush N</h3>
+                        <i class="fas fa-id-card text-3xl opacity-50"></i>
+                    </div>
+                    
+                    <div class="p-8">
+                        <table class="w-full text-left border-collapse">
+                            <tbody>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500 w-1/3">Full Name</td>
+                                    <td class="py-4 px-4 text-slate-800 font-medium">Dhanush N</td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500">Date of Birth</td>
+                                    <td class="py-4 px-4 text-slate-800">24th Feb, 2005</td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500">Gender</td>
+                                    <td class="py-4 px-4 text-slate-800">Male</td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500">Nationality</td>
+                                    <td class="py-4 px-4 text-slate-800">Indian</td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500">Marital Status</td>
+                                    <td class="py-4 px-4 text-slate-800">Single</td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500">Height</td>
+                                    <td class="py-4 px-4 text-slate-800">6' 1" (185 cm)</td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500">Religion</td>
+                                    <td class="py-4 px-4 text-slate-800">Indian</td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500">Hobbies</td>
+                                    <td class="py-4 px-4 text-slate-800">
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="bg-slate-100 px-3 py-1 rounded-full text-sm">Photography</span>
+                                            <span class="bg-slate-100 px-3 py-1 rounded-full text-sm">Hiking</span>
+                                            <span class="bg-slate-100 px-3 py-1 rounded-full text-sm">Chess</span>
+                                            <span class="bg-slate-100 px-3 py-1 rounded-full text-sm">Guitar</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500 align-top">Permanent Address</td>
+                                    <td class="py-4 px-4 text-slate-800">
+                                        99, near shanthi nikethan school,<br>
+                                        bhadrappa layout<br>
+                                        Bangalore
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="py-4 px-4 font-semibold text-slate-500 align-top">Family Details</td>
+                                    <td class="py-4 px-4 text-slate-800">
+                                        <p><span class="font-semibold">Father:</span> Shekhar (Architect)</p>
+                                        <p class="mt-1"><span class="font-semibold">Mother:</span> Valli (Professor)</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-slate-50 px-8 py-4 border-t border-slate-200 flex justify-end">
+                        <button onclick="window.print()" class="flex items-center gap-2 text-primary font-semibold hover:text-blue-700 transition-colors">
+                            <i class="fas fa-print"></i> Print Bio-Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="page-section">
+            <div class="max-w-4xl mx-auto min-h-[60vh] flex flex-col justify-center">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-900">Get In Touch</h2>
+                    <p class="text-slate-500 mt-2">I am currently open for new opportunities</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Contact Info -->
+                    <div class="bg-primary rounded-2xl p-8 text-white shadow-lg animate-slide-up">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        <p class="text-blue-100 mb-8">Fill up the form and I will get back to you within 24 hours.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <span>7411967767</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <span>dhanushraju24@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <span>Bangalore</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="bg-white rounded-2xl p-8 shadow-lg animate-slide-up" style="animation-delay: 0.2s;">
+                        <form onsubmit="event.preventDefault(); alert('Message sent successfully! (This is a demo)');">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Your Name</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="John Doe">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                                    <input type="email" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="john@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Message</label>
+                                    <textarea rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" placeholder="Hi Alex, I'd like to hire you..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-dark text-white font-bold py-3 rounded-lg hover:bg-black transition-all transform hover:-translate-y-1 shadow-lg">
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-slate-500">© 2025 Dhanush N. All rights reserved.</p>
+            <p class="text-slate-400 text-sm mt-2">Built with HTML5, Tailwind CSS, and Vanilla JS</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple functionality to switch "Tabs" to simulate multiple pages
+        function switchTab(tabId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+                // Optional: remove display block after transition logic (simplified here)
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const activeSection = document.getElementById(tabId);
+            if (activeSection) {
+                activeSection.style.display = 'block';
+                // Small timeout to allow display:block to render before adding opacity class
+                setTimeout(() => {
+                    activeSection.classList.add('active');
+                }, 10);
+            }
+
+            // Update mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Initialize animation triggers if needed
+        document.addEventListener('DOMContentLoaded', () => {
+            // Re-trigger animations on tab switch by resetting elements (Optional refinement)
+        });
+    </script>
+</body>
+</html>
